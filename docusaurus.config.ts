@@ -24,8 +24,8 @@ const config: Config = {
     navbar: {
       title: 'Christianity in Tamil',
       items: [
-        { to: '/', label: 'Home', position: 'left' },
         { to: '/books', label: 'Books', position: 'left' },
+        { to: '/videos', label: 'Videos', position: 'left' },
         { to: '/about', label: 'About', position: 'right' },
       ],
     },
