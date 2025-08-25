@@ -40,8 +40,52 @@
   justify-self: center;
 }
 
+/* Compact hero with better mobile spacing */
+.hero--compact {
+  padding: 2rem 0; /* desktop default */
+}
 
-:root { --ifm-color-primary: #0d6efd; }
+/* Tablet and down: give a bit MORE vertical padding */
+@media (max-width: 996px) {
+  .hero--compact { padding: 2.25rem 0; }
+}
+@media (max-width: 576px) {
+  .hero--compact { padding: 2.5rem 0; }
+  .hero--compact .container { padding-left: 1rem; padding-right: 1rem; } /* side gutters */
+  .hero--compact .hero__title { margin-bottom: 0.5rem; }
+}
+
+/* Smoothly scale title/subtitle on small screens */
+.hero--compact .hero__title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+}
+.hero--compact h2 {
+  margin: 0;
+  font-weight: 500;
+  opacity: 0.9;
+  font-size: clamp(1.05rem, 3.6vw, 1.5rem);
+}
+
+/* Add a separator right below the hero so the first section isn't stuck to it */
+.hero--compact + main .section:first-of-type {
+  border-top: 1px solid var(--ifm-toc-border-color, #e5e7eb);
+}
+
+/* Optional: account for iOS safe-area notch if needed */
+@supports (padding: max(0px)) {
+  .hero--compact { padding-top: calc(2rem + env(safe-area-inset-top)); }
+}
+
+:root {
+  /* min 1.25rem, scale with viewport, cap at 2rem */
+  --page-gutter: clamp(1.25rem, 6vw, 2rem);
+  --ifm-color-primary: #0d6efd; 
+}
+/* Apply gutters only to the Home page */
+.home .hero--compact .container,
+.home main .container {
+  padding-inline: var(--page-gutter);
+}
 
 .section-header {
   display: flex;

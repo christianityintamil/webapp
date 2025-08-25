@@ -9,7 +9,7 @@ import VideoCard from '@site/src/components/video';
 
 export default function Home(): JSX.Element {
   return (
-    <Layout title="Home" description="Christianity in Tamil">
+    <Layout title="Home" description="Christianity in Tamil"  wrapperClassName="home">
       <header className="hero hero--primary hero--compact">
         <div className="container">
           <h1 className="hero__title">தமிழில் கிறித்தவம்</h1>
