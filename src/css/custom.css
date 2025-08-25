@@ -283,3 +283,23 @@ main .section:nth-of-type(even) {
   .videos-grid > .col { margin-bottom: 16px; }
 }
 
+/* Make book covers smaller on small screens (still centered & same ratio) */
+@media (max-width: 576px) {
+  .book-card .book-cover-wrap {
+    width: 60%;
+    max-width: 320px;           /* optional cap */
+    margin: 0 auto 0.5rem;      /* center the image */
+  }
+}
+
+@media (max-width: 400px) {
+  .book-card .book-cover-wrap {
+    width: 50%;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 576px) {
+  .book-card { text-align: center; }
+  .book-actions { justify-content: center; }
+}
