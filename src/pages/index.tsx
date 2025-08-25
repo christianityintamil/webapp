@@ -13,7 +13,7 @@ export default function Home(): JSX.Element {
       <header className="hero hero--primary hero--compact">
         <div className="container">
           <h1 className="hero__title">தமிழில் கிறித்தவம்</h1>
-          <h2>Christianity in Tamil</h2>
+          <h4 className="hero__subtitle">நல்ல கிறிஸ்தவ நூல்களை தமிழ் பேசும் சமுதாயத்திற்கு கிடைக்கச் செய்வதே இந்த இணையத்தளத்தின் நோக்கமாகும்.</h4>
         </div>
       </header>
 
@@ -53,13 +53,9 @@ export default function Home(): JSX.Element {
         </section>
 
         {/* Mission */}
-        <section className="section section--alt">
+        <section className="section">
           <div className="container">
             <h2>குறிக்கோள்</h2>
-            <p>
-              நல்ல கிறிஸ்தவ நூல்களை தமிழ் பேசும் சமுதாயத்திற்கு கிடைக்கச் செய்வதே இந்த
-              இணையத்தளத்தின் நோக்கமாகும்.
-            </p>
             <blockquote>
               சத்தியத்தையும் அறிவீர்கள், சத்தியம் உங்களை விடுதலையாக்கும் என்றார்.
               <br />— யோவான் 8:32

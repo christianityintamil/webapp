@@ -30,8 +30,16 @@
 }
 
 .hero__title {
-  font-size: 2.5rem;
+  font-size: 3.5rem;
+  font-weight: bolder;
+  justify-self: center;
 }
+
+.hero__subtitle {
+  font-size: 1rem;
+  justify-self: center;
+}
+
 
 :root { --ifm-color-primary: #0d6efd; }
 
