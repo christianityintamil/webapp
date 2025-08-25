@@ -17,7 +17,7 @@ export default function BooksPage(): JSX.Element {
         {books.length === 0 ? (
           <p>புத்தகங்கள் விரைவில் சேர்க்கப்படும்…</p>
         ) : (
-          <div className="row">
+          <div className="row books-grid">
             {books.map((b) => (
               <BookCard key={b.id} book={b} />
             ))}

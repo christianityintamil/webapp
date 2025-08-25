@@ -259,3 +259,27 @@ main .section:nth-of-type(even) {
 .video-title { margin-top: 0.75rem; margin-bottom: 0.25rem; }
 .video-desc  { flex: 1; color: var(--ifm-font-color-secondary); }
 .video-actions { margin-top: 0.5rem; }
+
+/* Keep 3 columns (Infima gutters handle horizontal), add only vertical gap */
+.books-grid {
+  column-gap: 0;   /* don't widen the row */
+  row-gap: 16px;   /* space between rows */
+}
+
+/* Do the same for videos */
+.videos-grid {
+  column-gap: 0;
+  row-gap: 16px;
+}
+
+/* Optional: a touch more space on very small screens */
+@media (max-width: 576px) {
+  .books-grid, .videos-grid { row-gap: 20px; }
+}
+
+/* Fallback for older browsers without flexbox gap support */
+@supports not (gap: 1rem) {
+  .books-grid > .col,
+  .videos-grid > .col { margin-bottom: 16px; }
+}
+

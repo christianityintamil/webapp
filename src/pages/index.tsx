@@ -27,7 +27,7 @@ export default function Home(): JSX.Element {
                 அனைத்துப் புத்தகங்கள் →
               </Link>
             </div>
-            <div className="row">
+            <div className="row books-grid">
               {books.slice(0, 3).map((b) => (
                 <BookCard key={b.id} book={b} />
               ))}
@@ -44,7 +44,7 @@ export default function Home(): JSX.Element {
                 மேலும் வீடியோக்கள் →
               </Link>
             </div>
-            <div className="row">
+            <div className="row videos-grid">
               {videos.slice(0, 3).map((v) => (
                 <VideoCard key={v.id} video={v} />
               ))}

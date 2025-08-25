@@ -15,7 +15,7 @@ export default function VideosPage(): JSX.Element {
         {videos.length === 0 ? (
           <p>வீடியோக்கள் விரைவில் சேர்க்கப்படும்…</p>
         ) : (
-          <div className="row">
+          <div className="row videos-grid">
             {videos.map((v) => (
               <VideoCard key={v.id} video={v} showDescription={false} />
             ))}
