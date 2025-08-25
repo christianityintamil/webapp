@@ -25,6 +25,7 @@ const config: Config = {
       title: 'Christianity in Tamil',
       items: [
         { to: '/', label: 'Home', position: 'left' },
+        { to: '/books', label: 'Books', position: 'left' },
         { to: '/about', label: 'About', position: 'right' },
       ],
     },

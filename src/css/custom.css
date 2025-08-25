@@ -33,3 +33,119 @@
   font-size: 2.5rem;
 }
 
+:root { --ifm-color-primary: #0d6efd; }
+
+.books-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Control the card layout */
+.book-card {
+  background: var(--ifm-card-background-color, #fff);
+  border: 1px solid var(--ifm-toc-border-color, #eee);
+  border-radius: 12px;
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--ifm-global-shadow-lw);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Uniform, responsive cover area
+   - aspect-ratio ensures all covers are the same shape
+   - width:100% ties size to column width (screen size)
+*/
+.book-cover-wrap {
+  --book-aspect: 2 / 3;          /* common book ratio; change to 3/4 if you prefer */
+  aspect-ratio: var(--book-aspect);
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  position: relative;
+}
+
+/* Fill the wrapper and crop if needed */
+.book-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;              /* crops to keep uniform size */
+  display: block;
+  transition: transform 0.35s ease;
+  will-change: transform;
+}
+
+/* Hover effects: lift the card + zoom the cover image */
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ifm-global-shadow-md);
+}
+.book-card:hover .book-cover,
+.book-card a:hover .book-cover {
+  transform: scale(1.04);
+}
+/* Make the whole cover area clickable & easier to hover */
+.book-card a {
+  display: block;
+}
+
+/* Typography and spacing */
+.book-title { margin-top: 0.75rem; margin-bottom: 0.25rem; }
+.book-desc { flex: 1; color: var(--ifm-font-color-secondary); }
+.book-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+
+/* Optional: cap how tall covers get on very wide screens */
+@media (min-width: 1400px) {
+  .book-cover-wrap {
+    max-height: 520px;            /* tweak as desired */
+  }
+}
+
+blockquote {
+  border-left: 4px solid var(--ifm-color-primary);
+  padding-left: 1rem;
+  font-style: italic;
+  background: #f9f9f9;
+}
+
+/* --- Compact hero header --- */
+.hero--compact {
+  padding: 1.5rem 0;          /* ↓ from default ~4rem */
+}
+.hero--compact .hero__title {
+  margin-bottom: 0.25rem;
+}
+.hero--compact h2 {
+  margin: 0;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* --- Section system (full-width wrappers) --- */
+.section {
+  padding: 2rem 0;            /* vertical rhythm */
+}
+
+/* Option A: thin line between sections */
+.section + .section {
+  border-top: 1px solid var(--ifm-toc-border-color, #e5e7eb);
+}
+
+/* Option B: alternating background (use .section--alt on any section) */
+.section--alt {
+  background: var(--ifm-color-emphasis-100, #f6f8fa);
+}
+
+/* (Optional) Zebra automatically:
+*/
+main .section:nth-of-type(even) {
+  background: var(--ifm-color-emphasis-100, #f6f8fa);
+}
