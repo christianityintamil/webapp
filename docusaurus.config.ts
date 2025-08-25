@@ -14,10 +14,20 @@ const config: Config = {
   deploymentBranch: 'gh-pages', // if using GitHub Pages for hosting
 
   i18n: { defaultLocale: 'ta', locales: ['ta', 'en'] },
-  presets: [
+    presets: [
     [
       'classic',
-      { docs: false, blog: false, theme: { customCss: require.resolve('./src/css/custom.css') } },
+      {
+        docs: false,
+        blog: false,
+        theme: { customCss: require.resolve('./src/css/custom.css') },
+
+        // ✅ GA4 via gtag
+        gtag: {
+          trackingID: 'G-WSNM9BKT5E',
+          anonymizeIP: true,
+        },
+      } satisfies import('@docusaurus/preset-classic').Options,
     ],
   ],
   themeConfig: {
